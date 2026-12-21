@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import NavbarShell from '@/components/NavbarShell';
 import Footer from '@/components/Footer';
 import SignInForm from './SignInForm';
@@ -21,7 +22,9 @@ export default function SignInPage() {
           <p className="text-mid text-center mb-10">
             Sign in to see your orders, track shipments, and reorder faster.
           </p>
-          <SignInForm />
+          <Suspense fallback={null}>
+            <SignInForm />
+          </Suspense>
         </div>
       </section>
       <Footer />
