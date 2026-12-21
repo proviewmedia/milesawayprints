@@ -79,10 +79,11 @@ async function getDesign(slug: string): Promise<{
 }
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   const result = await getDesign(params.slug);
   if (!result) return {};
   const { design } = result;
@@ -131,7 +132,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function DesignPage({ params }: { params: { slug: string } }) {
+export default async function DesignPage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+  const params = await paramsPromise;
   const result = await getDesign(params.slug);
   if (!result) notFound();
   const { design, related } = result;

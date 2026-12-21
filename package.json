@@ -10,24 +10,24 @@
     "stripe:listen": "stripe listen --forward-to localhost:3000/api/stripe/webhook"
   },
   "dependencies": {
-    "@stripe/react-stripe-js": "^2.8.1",
+    "@stripe/react-stripe-js": "^3.11.0",
     "@stripe/stripe-js": "^4.0.0",
     "@supabase/ssr": "^0.10.2",
     "@supabase/supabase-js": "^2.45.0",
-    "lucide-react": "^0.383.0",
-    "next": "^14.2.0",
-    "react": "^18.3.0",
-    "react-dom": "^18.3.0",
-    "resend": "^3.5.0",
+    "lucide-react": "^0.397.0",
+    "next": "15.5.31",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "resend": "^6.26.0",
     "stripe": "^16.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "autoprefixer": "^10.4.0",
     "eslint": "^8.57.0",
-    "eslint-config-next": "^14.2.0",
+    "eslint-config-next": "15.5.31",
     "postcss": "^8.4.0",
     "tailwindcss": "^3.4.0",
     "typescript": "^5.5.0"

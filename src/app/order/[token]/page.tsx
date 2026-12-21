@@ -28,7 +28,8 @@ function cartHasMarathonItem(cart: unknown): boolean {
   );
 }
 
-export default async function OrderPage({ params }: { params: { token: string } }) {
+export default async function OrderPage({ params: paramsPromise }: { params: Promise<{ token: string }> }) {
+  const params = await paramsPromise;
   const { data: order } = await supabase
     .from('orders')
     .select('*')
@@ -86,7 +87,7 @@ export default async function OrderPage({ params }: { params: { token: string } 
     );
   }
 
-  const serverSupabase = createSupabaseServerClient();
+  const serverSupabase = await createSupabaseServerClient();
   const {
     data: { user: viewer },
   } = await serverSupabase.auth.getUser();

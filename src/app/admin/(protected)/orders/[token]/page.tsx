@@ -12,7 +12,7 @@ import CopyInline from './CopyInline';
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  params: { token: string };
+  params: Promise<{ token: string }>;
 }
 
 async function getOrder(token: string): Promise<AdminOrder | null> {
@@ -27,7 +27,8 @@ async function getOrder(token: string): Promise<AdminOrder | null> {
   return (data as AdminOrder | null) ?? null;
 }
 
-export default async function AdminOrderDetailPage({ params }: PageProps) {
+export default async function AdminOrderDetailPage({ params: paramsPromise }: PageProps) {
+  const params = await paramsPromise;
   const order = await getOrder(params.token);
   if (!order) notFound();
 

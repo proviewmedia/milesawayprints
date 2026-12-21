@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     // Admin-only: this endpoint triggers real Printful fulfillment using the
     // service-role client. Middleware does not gate /api routes, so re-check
     // the admin gate here (same check as /api/admin/orders).
-    const supabase = createSupabaseServerClient();
+    const supabase = await createSupabaseServerClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();

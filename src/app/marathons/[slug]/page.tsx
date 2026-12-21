@@ -15,12 +15,13 @@ import { SITE_URL } from '@/lib/site';
 export const dynamic = 'force-dynamic';
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 // Use the admin client — this is a server-only page and we want a direct
 // read regardless of any RLS policy state on the marathons table.
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: Props): Promise<Metadata> {
+  const params = await paramsPromise;
   const admin = createAdminClient();
   const { data } = await admin
     .from('marathons')
@@ -55,7 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function MarathonPage({ params }: Props) {
+export default async function MarathonPage({ params: paramsPromise }: Props) {
+  const params = await paramsPromise;
   const admin = createAdminClient();
   const { data: row, error } = await admin
     .from('marathons')
