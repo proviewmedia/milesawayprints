@@ -21,7 +21,8 @@ export function generateStaticParams() {
   return SERVICE_AREAS.map((a) => ({ city: a.slug }));
 }
 
-export function generateMetadata({ params }: { params: { city: string } }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ city: string }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const area = getServiceArea(params.city);
   if (!area) return {};
   const url = `/custom-printing/${area.slug}`;
@@ -50,7 +51,8 @@ async function getFeatured(slugs: string[]) {
     .map((r) => toDesignSummary(r, r.print_type_slug));
 }
 
-export default async function ServiceAreaPage({ params }: { params: { city: string } }) {
+export default async function ServiceAreaPage({ params: paramsPromise }: { params: Promise<{ city: string }> }) {
+  const params = await paramsPromise;
   const area = getServiceArea(params.city);
   if (!area) notFound();
   const featured = await getFeatured(area.featuredSlugs);

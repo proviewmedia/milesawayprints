@@ -66,10 +66,11 @@ function addBusinessDays(start: Date, days: number): Date {
 }
 
 export default async function CheckoutSuccessPage({
-  searchParams,
+  searchParams: searchParamsPromise,
 }: {
-  searchParams: { session_id?: string; token?: string };
+  searchParams: Promise<{ session_id?: string; token?: string }>;
 }) {
+  const searchParams = await searchParamsPromise;
   const sessionId = searchParams.session_id;
   let token = searchParams.token ?? null;
   let customerEmail: string | null = null;

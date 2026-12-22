@@ -6,7 +6,8 @@ export const dynamic = 'force-dynamic';
 
 const SIGNED_URL_TTL_SECONDS = 300; // 5 minutes; redirect is followed immediately
 
-export async function GET(_req: Request, { params }: { params: { token: string } }) {
+export async function GET(_req: Request, { params: paramsPromise }: { params: Promise<{ token: string }> }) {
+  const params = await paramsPromise;
   const token = params.token;
   if (!token || token.length < 32) {
     return notFound('Invalid download link.');

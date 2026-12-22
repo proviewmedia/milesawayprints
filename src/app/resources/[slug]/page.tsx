@@ -12,7 +12,8 @@ export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const guide = GUIDES.find((g) => g.slug === params.slug);
   if (!guide) return {};
   return {
@@ -76,7 +77,8 @@ function Block({ block }: { block: GuideBlock }) {
   }
 }
 
-export default function GuidePage({ params }: { params: { slug: string } }) {
+export default async function GuidePage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+  const params = await paramsPromise;
   const index = GUIDES.findIndex((g) => g.slug === params.slug);
   if (index === -1) notFound();
   const guide = GUIDES[index];

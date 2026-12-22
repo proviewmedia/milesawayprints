@@ -12,7 +12,7 @@ import { isAdminEmail } from './admin';
  *   if (denied) return denied;
  */
 export async function requireAdmin(): Promise<NextResponse | null> {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

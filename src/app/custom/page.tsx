@@ -28,10 +28,11 @@ function parseStart(start?: string, product?: string): Start | null {
 }
 
 export default async function CustomPage({
-  searchParams,
+  searchParams: searchParamsPromise,
 }: {
-  searchParams: { start?: string; product?: string; type?: string };
+  searchParams: Promise<{ start?: string; product?: string; type?: string }>;
 }) {
+  const searchParams = await searchParamsPromise;
   const typeParam = getCustomPrintType(searchParams.type)?.type;
   const initialStart = parseStart(searchParams.start, searchParams.product) ?? (typeParam ? 'map' : null);
 

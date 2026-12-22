@@ -27,12 +27,13 @@ const ALLOWED_STATUS = new Set([
 
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string } },
+  { params: paramsPromise }: { params: Promise<{ id: string }> },
 ) {
+  const params = await paramsPromise;
   // Re-check the admin gate on the server. The /admin/(protected)/layout
   // already does this for page renders, but API routes need their own check
   // since middleware doesn't gate them.
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

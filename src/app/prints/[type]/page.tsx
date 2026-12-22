@@ -39,10 +39,11 @@ function isValidType(t: string): t is PrintType {
 }
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { type: string };
+  params: Promise<{ type: string }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   if (!isValidType(params.type)) return {};
   const cfg = PRINT_CONFIGS[params.type];
   const ogImageUrl = `/api/og/category/${params.type}`;
@@ -86,7 +87,8 @@ async function getProductsOfType(type: PrintType): Promise<DesignSummary[]> {
   );
 }
 
-export default async function PrintPage({ params }: { params: { type: string } }) {
+export default async function PrintPage({ params: paramsPromise }: { params: Promise<{ type: string }> }) {
+  const params = await paramsPromise;
   if (!isValidType(params.type)) notFound();
   const type = params.type;
   const config = PRINT_CONFIGS[type];

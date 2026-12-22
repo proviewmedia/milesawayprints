@@ -9,8 +9,9 @@ const VALID = new Set<string>(GIFT_ORDER);
 
 export async function GET(
   _req: Request,
-  { params }: { params: { occasion: string } },
+  { params: paramsPromise }: { params: Promise<{ occasion: string }> },
 ) {
+  const params = await paramsPromise;
   if (!VALID.has(params.occasion)) {
     return new ImageResponse(<div style={fallbackStyle}>Not found</div>, {
       width: 1200,

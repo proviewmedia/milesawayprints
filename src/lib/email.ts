@@ -224,7 +224,7 @@ export async function sendOrderConfirmationEmail(args: OrderConfirmationArgs) {
   return resend.emails.send({
     from: FROM,
     to: args.to,
-    reply_to: REPLY_TO,
+    replyTo: REPLY_TO,
     subject: `Order confirmed — #${args.orderNumber}`,
     html,
   });
@@ -293,7 +293,7 @@ export async function sendShippingEmail(args: ShippingArgs) {
   return resend.emails.send({
     from: FROM,
     to: args.to,
-    reply_to: REPLY_TO,
+    replyTo: REPLY_TO,
     subject: `Your print has shipped — #${args.orderNumber}`,
     html,
   });
@@ -352,7 +352,7 @@ export async function sendDigitalDeliveryEmail(args: DigitalDeliveryArgs) {
   return resend.emails.send({
     from: FROM,
     to: args.to,
-    reply_to: REPLY_TO,
+    replyTo: REPLY_TO,
     subject: `Your ${args.productName} print is ready`,
     html,
   });
@@ -387,7 +387,7 @@ export async function sendContactEmail(args: ContactArgs) {
   return resend.emails.send({
     from: FROM,
     to: SUPPORT_INBOX,
-    reply_to: args.email,
+    replyTo: args.email,
     subject: `[Contact] ${args.subject}`,
     html,
   });
@@ -453,7 +453,7 @@ export async function sendQuoteRequestEmails(args: QuoteRequestArgs) {
   const internal = await resend.emails.send({
     from: FROM,
     to: SUPPORT_INBOX,
-    reply_to: args.email,
+    replyTo: args.email,
     subject: `[Quote] ${args.products.join(', ')} · ${args.quantity} · ${args.name}`,
     html: internalHtml,
     attachments: args.attachments,
@@ -476,7 +476,7 @@ export async function sendQuoteRequestEmails(args: QuoteRequestArgs) {
   const confirmation = await resend.emails.send({
     from: FROM,
     to: args.email,
-    reply_to: REPLY_TO,
+    replyTo: REPLY_TO,
     subject: 'We got your quote request',
     html: confirmationHtml,
   });
@@ -631,7 +631,7 @@ ${shippingHtml}
   return resend.emails.send({
     from: FROM,
     to: SUPPORT_INBOX,
-    reply_to: args.customer.email,
+    replyTo: args.customer.email,
     subject,
     html,
   });
@@ -684,7 +684,7 @@ export async function sendNewsletterWelcomeEmail({
   return resend.emails.send({
     from: FROM,
     to,
-    reply_to: REPLY_TO,
+    replyTo: REPLY_TO,
     subject: `Welcome — here's 10% off your first print`,
     html,
   });

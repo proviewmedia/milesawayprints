@@ -8,7 +8,7 @@ import { countryName } from '@/data/countries';
  * Use this anywhere you'd previously have rendered <Navbar /> directly
  * inside a server component.
  */
-export default function NavbarShell() {
-  const geo = getVisitorGeo();
+export default async function NavbarShell() {
+  const geo = await getVisitorGeo();
   return <Navbar defaultCountry={countryName(geo.country)} />;
 }

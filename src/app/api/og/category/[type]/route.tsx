@@ -17,8 +17,9 @@ const VALID_TYPES = new Set<PrintType>([
 
 export async function GET(
   _req: Request,
-  { params }: { params: { type: string } },
+  { params: paramsPromise }: { params: Promise<{ type: string }> },
 ) {
+  const params = await paramsPromise;
   if (!VALID_TYPES.has(params.type as PrintType)) {
     return new ImageResponse(
       <div style={fallbackStyle}>Not found</div>,

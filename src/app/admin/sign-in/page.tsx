@@ -9,10 +9,11 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  searchParams: { error?: string; redirect?: string };
+  searchParams: Promise<{ error?: string; redirect?: string }>;
 }
 
-export default function AdminSignInPage({ searchParams }: PageProps) {
+export default async function AdminSignInPage({ searchParams: searchParamsPromise }: PageProps) {
+  const searchParams = await searchParamsPromise;
   return (
     <div className="min-h-screen bg-soft flex items-center justify-center p-6">
       <div className="w-full max-w-sm">

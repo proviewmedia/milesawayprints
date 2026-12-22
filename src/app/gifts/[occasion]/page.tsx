@@ -33,10 +33,11 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { occasion: string };
+  params: Promise<{ occasion: string }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   if (!isValidOccasion(params.occasion)) return {};
   const cfg = GIFT_CONFIGS[params.occasion];
   const ogImageUrl = `/api/og/gifts/${params.occasion}`;
@@ -128,10 +129,11 @@ async function getCuratedDesigns(
 }
 
 export default async function GiftOccasionPage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { occasion: string };
+  params: Promise<{ occasion: string }>;
 }) {
+  const params = await paramsPromise;
   if (!isValidOccasion(params.occasion)) notFound();
   const cfg = GIFT_CONFIGS[params.occasion];
 
