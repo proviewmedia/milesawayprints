@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'crypto';
 /**
  * Printful API v1 client.
  * Docs: https://developers.printful.com/docs/#tag/Orders-API
@@ -244,6 +245,10 @@ export async function getStoreProduct(productId: number | string) {
  */
 export function verifyWebhookSecret(urlSecret: string | null): boolean {
   const expected = process.env.PRINTFUL_WEBHOOK_SECRET;
-  if (!expected) return false;
-  return urlSecret === expected;
+  if (!expected || !urlSecret) return false;
+  // Compared in constant time so the secret can't be worked out from how
+  // long a wrong guess takes to be refused.
+  const a = Buffer.from(urlSecret);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
 }

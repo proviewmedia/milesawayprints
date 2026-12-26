@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import NavbarShell from '@/components/NavbarShell';
 import Footer from '@/components/Footer';
-import { supabase } from '@/lib/supabase';
+import { createAdminClient } from '@/lib/supabase';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
 import { trackingUrlFor } from '@/lib/tracking';
 
@@ -30,7 +30,10 @@ function cartHasMarathonItem(cart: unknown): boolean {
 
 export default async function OrderPage({ params: paramsPromise }: { params: Promise<{ token: string }> }) {
   const params = await paramsPromise;
-  const { data: order } = await supabase
+  // Read on the server with the service role, looked up by the order's
+  // secret token. The public key can no longer read orders (migration 011).
+  const admin = createAdminClient();
+  const { data: order } = await admin
     .from('orders')
     .select('*')
     .eq('token', params.token)

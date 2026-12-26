@@ -1,4 +1,5 @@
 import { createAdminClient } from '@/lib/supabase';
+import { requireAdminPage } from '@/lib/require-admin-page';
 import OrdersTable from '../orders/OrdersTable';
 import { type AdminOrder, needsMarathonAction, hasMarathonItem } from '../orders/types';
 
@@ -18,6 +19,7 @@ async function getMarathonOrders(): Promise<AdminOrder[]> {
 }
 
 export default async function AdminMarathonsPage() {
+  await requireAdminPage();
   const orders = await getMarathonOrders();
   const needsAction = orders.filter(needsMarathonAction);
   const done = orders.filter((o) => !needsMarathonAction(o));
