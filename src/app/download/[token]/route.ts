@@ -64,7 +64,24 @@ export async function GET(_req: Request, { params: paramsPromise }: { params: Pr
     );
   }
 
-  // Sign a short-lived URL and increment the counter
+  // Count this download in one statement (claim_digital_download), so
+  // parallel requests can't go past the limit. Until migration 011 is run the
+  // function doesn't exist, and the old read-then-write count is used.
+  const { data: claimed, error: claimErr } = await admin.rpc('claim_digital_download', {
+    p_order_id: order.id,
+  });
+  if (claimErr) {
+    await admin
+      .from('orders')
+      .update({ digital_download_count: (order.digital_download_count ?? 0) + 1 })
+      .eq('id', order.id);
+  } else if (claimed === false) {
+    return gone(
+      'This download link has been used the maximum number of times. Reach out to milesawayprintsllc@gmail.com if you need help.',
+    );
+  }
+
+  // Sign a short-lived URL
   const { data: signed, error: signErr } = await admin
     .storage
     .from('digital-prints')
@@ -78,11 +95,6 @@ export async function GET(_req: Request, { params: paramsPromise }: { params: Pr
       { status: 500 },
     );
   }
-
-  await admin
-    .from('orders')
-    .update({ digital_download_count: (order.digital_download_count ?? 0) + 1 })
-    .eq('id', order.id);
 
   return NextResponse.redirect(signed.signedUrl, { status: 302 });
 }
