@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, Trophy } from 'lucide-react';
 import { createAdminClient } from '@/lib/supabase';
+import { requireAdminPage } from '@/lib/require-admin-page';
 import type { MarathonCustomization } from '@/data/marathons';
 import { ARTWORK_BUCKET, ARTWORK_TYPE, getCustomPrintType } from '@/data/custom-prints';
 import type { AdminOrder, CartSnapshotItem } from '../types';
@@ -28,6 +29,7 @@ async function getOrder(token: string): Promise<AdminOrder | null> {
 }
 
 export default async function AdminOrderDetailPage({ params: paramsPromise }: PageProps) {
+  await requireAdminPage();
   const params = await paramsPromise;
   const order = await getOrder(params.token);
   if (!order) notFound();

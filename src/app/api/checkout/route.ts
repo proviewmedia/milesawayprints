@@ -43,6 +43,20 @@ export async function POST(req: Request) {
     if (items.length === 0) {
       return NextResponse.json({ error: 'Empty cart' }, { status: 400 });
     }
+    if (items.length > 50) {
+      return NextResponse.json({ error: 'Too many items in one order' }, { status: 400 });
+    }
+
+    // Quantities come from the browser, so they're checked here: whole numbers
+    // from 1 to 20. A zero, negative or huge quantity used to slip through
+    // (a negative one lowered the shipping and the saved total).
+    for (const it of items) {
+      const q = Number(it.quantity ?? 1);
+      if (!Number.isInteger(q) || q < 1 || q > 20) {
+        return NextResponse.json({ error: 'Invalid quantity' }, { status: 400 });
+      }
+      it.quantity = q;
+    }
 
     const admin = createAdminClient();
 

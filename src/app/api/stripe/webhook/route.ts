@@ -58,8 +58,18 @@ export async function POST(req: Request) {
   const admin = createAdminClient();
 
   try {
-    if (event.type === 'checkout.session.completed') {
+    if (
+      event.type === 'checkout.session.completed' ||
+      event.type === 'checkout.session.async_payment_succeeded'
+    ) {
       const session = event.data.object as Stripe.Checkout.Session;
+
+      // A completed checkout isn't always paid: bank payments finish later
+      // and send checkout.session.async_payment_succeeded when the money
+      // arrives. Nothing is fulfilled before then.
+      if (session.payment_status === 'unpaid') {
+        return NextResponse.json({ received: true, note: 'awaiting payment' });
+      }
 
       const { data: order } = await admin
         .from('orders')
@@ -71,7 +81,10 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: 'Order not found for session' }, { status: 404 });
       }
 
-      if (order.status === 'paid' || order.status === 'in_production' || order.status === 'shipped') {
+      // Only a brand new order is fulfilled. A redelivered event for an order
+      // that's already approved, fulfilled or cancelled must not send a second
+      // Printful order or reset the download count.
+      if (order.status !== 'new') {
         return NextResponse.json({ received: true, note: 'already processed' });
       }
 

@@ -1,4 +1,5 @@
 import { createAdminClient } from '@/lib/supabase';
+import { requireAdminPage } from '@/lib/require-admin-page';
 import OrdersTable from './OrdersTable';
 import type { AdminOrder } from './types';
 
@@ -17,6 +18,7 @@ async function getOrders(): Promise<AdminOrder[]> {
 }
 
 export default async function AdminOrdersPage() {
+  await requireAdminPage();
   const orders = await getOrders();
   return (
     <div className="max-w-[1400px] mx-auto px-6 py-8">
